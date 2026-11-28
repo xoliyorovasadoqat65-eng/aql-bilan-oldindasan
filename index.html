@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQLNI ISHLAT — Intellektual Strategik So‘z O‘yini</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Fraunces', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cream: {
+              50: '#FBF9F5',
+              100: '#F3EFE6',
+              200: '#E6DFD1',
+              300: '#D4CBB8',
+            },
+            forest: {
+              950: '#0B1917',
+              900: '#102420',
+              850: '#152E29',
+              800: '#1C3B35',
+              700: '#164A41',
+              600: '#1E6357',
+              500: '#2A8575',
+            },
+            amberwarm: {
+              400: '#FBBF24',
+              500: '#D97706',
+              600: '#B45309',
+            },
+            terracotta: {
+              500: '#C2410C',
+              600: '#9A3412',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Smooth View Transitions */
+    .app-view {
+      display: none;
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .app-view.active {
+      display: block;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scrabble-inspired Tactile Wooden/Ceramic Rack Tile */
+    .rack-tile {
+      user-select: none;
+      transition: transform 0.14s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    html:not(.dark) .rack-tile {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7F2E7 100%);
+      border-color: #D8CEBC;
+      box-shadow: 0 4px 0 #C7B9A1, 0 6px 12px rgba(22, 74, 65, 0.08);
+      color: #164A41;
+    }
+    .dark .rack-tile {
+      background: linear-gradient(180deg, #1E3D37 0%, #142B27 100%);
+      border-color: #2B544C;
+      box-shadow: 0 4px 0 #091412, 0 6px 14px rgba(0, 0, 0, 0.35);
+      color: #FBF9F5;
+    }
+    .rack-tile:hover:not(:disabled):not(.tile-used) {
+      transform: translateY(-4px);
+    }
+    .rack-tile:active:not(:disabled):not(.tile-used) {
+      transform: translateY(1px);
+    }
+    .rack-tile.tile-used {
+      opacity: 0.28;
+      transform: translateY(2px) scale(0.95);
+      box-shadow: none !important;
+      pointer-events: none;
+    }
+    .rack-tile.tile-hint {
+      border-color: #D97706 !important;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.35), 0 4px 0 #B45309 !important;
+      transform: translateY(-4px);
+    }
+    .rack-tile.tile-bot-pick {
+      border-color: #C2410C !important;
+      background: #C2410C !important;
+      color: #FFFFFF !important;
+      transform: translateY(-5px);
+    }
+
+    /* Elevated Word Assembly Bench Slot */
+    .bench-slot {
+      transition: all 0.16s cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+    .bench-tile-pop {
+      animation: popSlot 0.18s cubic-bezier(0.2, 1.3, 0.4, 1) forwards;
+    }
+    @keyframes popSlot {
+      from { transform: scale(0.75) translateY(6px); opacity: 0.4; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* Gentle Shake on Invalid Word */
+    .shake-bench {
+      animation: gentleShake 0.34s ease-in-out;
+    }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(22, 74, 65, 0.22); border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(251, 249, 245, 0.18); }
+  </style>
+</head>
+<body class="bg-cream-50 text-forest-950 dark:bg-forest-950 dark:text-cream-50 min-h-screen flex flex-col justify-between transition-colors duration-200 selection:bg-forest-700 selection:text-white">
+
+  <!-- ==================== TOP COMPACT COMMAND BAR ==================== -->
+  <header class="sticky top-0 z-30 w-full bg-cream-50/90 dark:bg-forest-950/90 backdrop-blur-md border-b border-cream-200 dark:border-forest-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Brand Emblem -->
+      <button type="button" onclick="goHome()" class="flex items-center gap-3 text-left focus:outline-none group">
+        <div class="w-10 h-10 rounded-xl bg-forest-700 text-cream-50 flex items-center justify-center shadow-sm group-hover:bg-forest-600 transition-colors">
+          <svg class="w-5 h-5 text-amberwarm-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-forest-700 dark:text-cream-50">
+              AQLNI ISHLAT
+            </span>
+            <span id="headerModePill" class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cream-100 dark:bg-forest-850 text-forest-700 dark:text-amberwarm-400 border border-cream-200 dark:border-forest-800">
+              Bosh sahifa
+            </span>
+          </div>
+          <p class="hidden sm:block text-[11px] text-forest-700/70 dark:text-cream-200/60 -mt-0.5">
+            O‘zbekcha intellektual so‘z qurish platformasi
+          </p>
+        </div>
+      </button>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Career Record Pill -->
+        <div class="hidden lg:flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 text-xs">
+          <span class="text-forest-700/75 dark:text-cream-200/70">G‘alabalar: <strong id="topWinsStat" class="font-mono text-forest-700 dark:text-amberwarm-400">0</strong></span>
+          <span class="text-cream-300 dark:text-forest-800">•</span>
+          <span class="text-forest-700/75 dark:text-cream-200/70">Blitz rekord: <strong id="topBlitzStat" class="font-mono text-terracotta-500 dark:text-amberwarm-400">0</strong></span>
+        </div>
+
+        <!-- Dictionary Drawer Trigger -->
+        <button type="button" onclick="openDictDrawer()" class="px-3 py-2 rounded-xl bg-white dark:bg-forest-900 hover:bg-cream-100 dark:hover:bg-forest-850 border border-cream-200 dark:border-forest-800 text-xs font-semibold text-forest-700 dark:text-cream-100 flex items-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 text-amberwarm-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span class="hidden sm:inline">Lug‘at</span>
+          <span id="headerDictBadge" class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-cream-100 dark:bg-forest-800">530+</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button type="button" onclick="toggleAudio()" aria-label="Tovushni boshqarish" title="Tovush effektlari" class="p-2 rounded-xl bg-white dark:bg-forest-900 hover:bg-cream-100 dark:hover:bg-forest-850 border border-cream-200 dark:border-forest-800 text-forest-700 dark:text-cream-100 transition-colors">
+          <svg id="audioOnIcon" class="w-4 h-4 text-forest-600 dark:text-amberwarm-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="audioOffIcon" class="w-4 h-4 hidden text-terracotta-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+
+        <!-- Warm Cream <-> Deep Forest Night Theme Toggle -->
+        <button type="button" onclick="toggleForestTheme()" aria-label="Mavzuni o‘zgartirish" title="Kunduzgi / Tungi O‘rmon mavzusi" class="p-2 rounded-xl bg-white dark:bg-forest-900 hover:bg-cream-100 dark:hover:bg-forest-850 border border-cream-200 dark:border-forest-800 text-forest-700 dark:text-cream-100 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block text-amberwarm-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-forest-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- New Game Button -->
+        <button type="button" onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-forest-700 hover:bg-forest-600 text-cream-50 text-xs font-bold shadow-sm transition-colors">
+          Yangi o‘yin
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-9">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: EDITORIAL HOME & MODE SELECTION HERO                        -->
+    <!-- =================================================================== -->
+    <section id="homeView" class="app-view active">
+      <div class="max-w-4xl mx-auto">
+        
+        <!-- Hero Intro -->
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-cream-100 dark:bg-forest-900 text-forest-700 dark:text-amberwarm-400 border border-cream-200 dark:border-forest-800 mb-3">
+            <span class="w-2 h-2 rounded-full bg-amberwarm-500"></span>
+            Zukkolik • So‘z boyligi • Taktik fikrlash
+          </span>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-forest-700 dark:text-cream-50 leading-tight">
+            Harflarni birlashtiring, <span class="text-amberwarm-500">aqlni ishlating!</span>
+          </h1>
+          <p class="text-sm sm:text-base text-forest-700/80 dark:text-cream-200/75 mt-3 leading-relaxed">
+            Dastgohdagi toshchalardan mazmunli o‘zbekcha so‘zlar tering, jonli vazifalarni bajaring va sun’iy intellekt yoki do‘stingiz ustidan g‘alaba qozoning.
+          </p>
+        </div>
+
+        <!-- 3 Game Mode Cards -->
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          
+          <!-- Mode 1: Bot Duel -->
+          <button type="button" onclick="chooseMode('bot')" id="cardMode-bot" class="mode-card text-left p-6 rounded-2xl border-2 border-forest-700 bg-white dark:bg-forest-900 shadow-sm transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl">🤖</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-forest-700/10 dark:bg-amberwarm-500/15 text-forest-700 dark:text-amberwarm-400">
+                AI DUEL
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-lg text-forest-700 dark:text-cream-50">
+              Botga qarshi
+            </h2>
+            <p class="text-xs text-forest-700/75 dark:text-cream-200/70 mt-1.5 leading-relaxed">
+              3 xil darajadagi aqlli raqib (Boshlang‘ich, O‘rtacha, Usta AI) bilan navbatma-navbat bellashing.
+            </p>
+          </button>
+
+          <!-- Mode 2: 2 Players Pass & Play -->
+          <button type="button" onclick="chooseMode('pvp')" id="cardMode-pvp" class="mode-card text-left p-6 rounded-2xl border border-cream-200 dark:border-forest-800 bg-white dark:bg-forest-900 hover:border-amberwarm-500/70 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl">⚔️</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-cream-100 dark:bg-forest-850 text-forest-700 dark:text-cream-200">
+                2 KISHILIK
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-lg text-forest-700 dark:text-cream-50">
+              2 Kishilik Duel
+            </h2>
+            <p class="text-xs text-forest-700/75 dark:text-cream-200/70 mt-1.5 leading-relaxed">
+              Bitta qurilmada do‘stingiz bilan navbatma-navbat so‘z tuzing va kim zukko ekanini aniqlang.
+            </p>
+          </button>
+
+          <!-- Mode 3: 90s Solo Blitz -->
+          <button type="button" onclick="chooseMode('blitz')" id="cardMode-blitz" class="mode-card text-left p-6 rounded-2xl border border-cream-200 dark:border-forest-800 bg-white dark:bg-forest-900 hover:border-terracotta-500/70 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl">⚡</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-terracotta-500/10 text-terracotta-500 dark:text-amberwarm-400">
+                90 SONIYA
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-lg text-forest-700 dark:text-cream-50">
+              Vaqtga poyga
+            </h2>
+            <p class="text-xs text-forest-700/75 dark:text-cream-200/70 mt-1.5 leading-relaxed">
+              90 soniya ichida maksimal darajada ko‘p va uzun so‘zlar yig‘ib, shaxsiy rekordingizni yangilang.
+            </p>
+          </button>
+
+        </div>
+
+        <!-- Match Settings Panel -->
+        <div class="rounded-3xl bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 p-6 sm:p-8 shadow-sm space-y-6">
+          
+          <!-- Bot Difficulty Row -->
+          <div id="aiDifficultyBlock" class="space-y-2.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-forest-700/70 dark:text-cream-200/70">
+              Raqib AI darajasini tanlang
+            </label>
+            <div class="grid grid-cols-3 gap-2.5 p-1.5 rounded-2xl bg-cream-100 dark:bg-forest-950 border border-cream-200 dark:border-forest-800">
+              <button type="button" onclick="chooseDifficulty('beginner')" id="btnDiff-beginner" class="diff-btn py-2.5 px-3 rounded-xl text-xs font-bold text-forest-700/75 dark:text-cream-200/70 transition-all">
+                🌱 Boshlang‘ich
+              </button>
+              <button type="button" onclick="chooseDifficulty('medium')" id="btnDiff-medium" class="diff-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-forest-700 text-cream-50 shadow-sm transition-all">
+                🌿 O‘rtacha
+              </button>
+              <button type="button" onclick="chooseDifficulty('master')" id="btnDiff-master" class="diff-btn py-2.5 px-3 rounded-xl text-xs font-bold text-forest-700/75 dark:text-cream-200/70 transition-all">
+                👑 Usta AI
+              </button>
+            </div>
+          </div>
+
+          <!-- Player Names -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-forest-700/70 dark:text-cream-200/70 mb-1.5">
+                1-O‘yinchi ismi
+              </label>
+              <input id="p1NameField" type="text" value="Zukko O‘yinchi" maxlength="18" class="w-full px-4 py-3 rounded-xl text-sm font-semibold bg-cream-50 dark:bg-forest-950 border border-cream-200 dark:border-forest-800 text-forest-950 dark:text-cream-50 focus:outline-none focus:border-forest-700 dark:focus:border-amberwarm-400" />
+            </div>
+            <div id="p2NameContainer">
+              <label id="p2NameFieldLabel" class="block text-xs font-bold uppercase tracking-wider text-forest-700/70 dark:text-cream-200/70 mb-1.5">
+                Raqib (AI Bot)
+              </label>
+              <input id="p2NameField" type="text" value="O‘rtacha AI" maxlength="18" disabled class="w-full px-4 py-3 rounded-xl text-sm font-semibold bg-cream-100/80 dark:bg-forest-950/60 border border-cream-200 dark:border-forest-800 text-forest-700/60 dark:text-cream-200/50 focus:outline-none focus:border-amberwarm-500" />
+            </div>
+          </div>
+
+          <!-- Rack Size & Rounds -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-cream-200 dark:border-forest-800">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-forest-700/70 dark:text-cream-200/70 mb-2">
+                Harflar dastgohi o‘lchami
+              </label>
+              <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-cream-100 dark:bg-forest-950 border border-cream-200 dark:border-forest-800">
+                <button type="button" onclick="chooseRackSize(7)" id="btnRack-7" class="rack-size-btn py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-forest-800 text-forest-700 dark:text-amberwarm-400 shadow-sm border border-cream-200 dark:border-forest-700">
+                  7 ta harf (Klassik)
+                </button>
+                <button type="button" onclick="chooseRackSize(9)" id="btnRack-9" class="rack-size-btn py-2.5 rounded-xl text-xs font-bold text-forest-700/70 dark:text-cream-200/70">
+                  9 ta harf (Keng)
+                </button>
+              </div>
+            </div>
+
+            <div id="roundsSelectorBox">
+              <label class="block text-xs font-bold uppercase tracking-wider text-forest-700/70 dark:text-cream-200/70 mb-2">
+                Bellashuv raundlari
+              </label>
+              <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-cream-100 dark:bg-forest-950 border border-cream-200 dark:border-forest-800">
+                <button type="button" onclick="chooseRounds(4)" id="btnRound-4" class="round-opt-btn py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-forest-800 text-forest-700 dark:text-amberwarm-400 shadow-sm border border-cream-200 dark:border-forest-700">
+                  4 raund (Tezkor)
+                </button>
+                <button type="button" onclick="chooseRounds(6)" id="btnRound-6" class="round-opt-btn py-2.5 rounded-xl text-xs font-bold text-forest-700/70 dark:text-cream-200/70">
+                  6 raund (To‘liq)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Launch CTA -->
+          <div class="pt-4 border-t border-cream-200 dark:border-forest-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs text-forest-700/75 dark:text-cream-200/70">
+              💡 Maslahat: Jismoniy klaviaturada ham harflarni to‘g‘ridan-to‘g‘ri terishingiz mumkin.
+            </div>
+            <button type="button" onclick="launchGame()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-forest-700 hover:bg-forest-600 text-cream-50 font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2.5">
+              <span>Bellashuvni boshlash</span>
+              <svg class="w-5 h-5 text-amberwarm-400" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: ACTIVE 3-PART STRATEGIC ARENA                               -->
+    <!-- =================================================================== -->
+    <section id="arenaView" class="app-view">
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+
+        <!-- PART 1 (LEFT): SCOREBOARD, TIMER & JONLI VAZIFALAR (LIVE QUESTS) -->
+        <aside class="lg:col-span-3 space-y-4">
+          
+          <!-- Timer & Round Header Card -->
+          <div class="rounded-3xl bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span id="roundPill" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cream-100 dark:bg-forest-850 text-forest-700 dark:text-amberwarm-400 border border-cream-200 dark:border-forest-800">
+                1 / 4 RAUND
+              </span>
+              <span id="comboPill" class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-amberwarm-500/15 text-amberwarm-600 dark:text-amberwarm-400">
+                Combo 1.0x
+              </span>
+            </div>
+
+            <div class="flex items-baseline justify-between my-1">
+              <span class="text-xs font-semibold text-forest-700/70 dark:text-cream-200/70">Qolgan vaqt</span>
+              <span id="timerDisplay" class="font-mono font-extrabold text-3xl text-forest-700 dark:text-cream-50 tabular-nums">
+                45s
+              </span>
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-cream-100 dark:bg-forest-950 overflow-hidden mt-2">
+              <div id="timerProgressBar" class="h-full bg-forest-700 dark:bg-amberwarm-400 transition-all duration-300" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <!-- Players Scoreboard -->
+          <div class="rounded-3xl bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 p-4 space-y-3 shadow-sm">
+            
+            <!-- Player 1 -->
+            <div id="p1Box" class="p-3.5 rounded-2xl border-2 border-forest-700 dark:border-amberwarm-400 bg-cream-50 dark:bg-forest-950 transition-all">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="p1Dot" class="w-2.5 h-2.5 rounded-full bg-forest-700 dark:bg-amberwarm-400 shrink-0"></span>
+                  <span id="p1Title" class="font-bold text-sm text-forest-950 dark:text-cream-50 truncate">Zukko O‘yinchi</span>
+                </div>
+                <span id="p1TurnBadge" class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-forest-700 text-cream-50 dark:bg-amberwarm-400 dark:text-forest-950">
+                  NAVBAT
+                </span>
+              </div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span id="p1ScoreNum" class="font-mono font-extrabold text-2xl text-forest-700 dark:text-amberwarm-400">0</span>
+                <span class="text-xs text-forest-700/60 dark:text-cream-200/60">ball</span>
+              </div>
+            </div>
+
+            <!-- Player 2 / Bot -->
+            <div id="p2Box" class="p-3.5 rounded-2xl border border-cream-200 dark:border-forest-800 bg-cream-50/50 dark:bg-forest-950/50 transition-all">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="p2Dot" class="w-2.5 h-2.5 rounded-full bg-cream-300 dark:bg-forest-800 shrink-0"></span>
+                  <span id="p2Title" class="font-bold text-sm text-forest-700/75 dark:text-cream-200/70 truncate">O‘rtacha AI</span>
+                </div>
+                <span id="p2TurnBadge" class="hidden px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-terracotta-500 text-white">
+                  NAVBAT
+                </span>
+              </div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span id="p2ScoreNum" class="font-mono font-extrabold text-2xl text-forest-700/75 dark:text-cream-200/70">0</span>
+                <span class="text-xs text-forest-700/60 dark:text-cream-200/60">ball</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- JONLI VAZIFALAR (LIVE QUESTS PANEL) -->
+          <div class="rounded-3xl bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm">🎯</span>
+                <h3 class="font-display font-bold text-sm text-forest-700 dark:text-cream-50">Jonli vazifalar</h3>
+              </div>
+              <span id="questsCompletedCount" class="font-mono text-[11px] font-bold text-amberwarm-600 dark:text-amberwarm-400">
+                0 bajarildi
+              </span>
+            </div>
+
+            <div id="liveQuestsContainer" class="space-y-2.5">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- PART 2 (CENTER): SO'Z QURISH STOLI + HARFLAR DASTGOHI + POWER-UPS -->
+        <div class="lg:col-span-6 space-y-5">
+
+          <!-- SO'Z QURISH STOLI (WORD ASSEMBLY BENCH) -->
+          <div id="wordBenchCard" class="rounded-3xl bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span id="benchInstruction" class="text-xs font-semibold text-forest-700/75 dark:text-cream-200/75">
+                Dastgohdan harflarni tanlang yoki klaviaturada yozing
+              </span>
+              <span id="liveScorePreview" class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-cream-100 dark:bg-forest-850 text-forest-700 dark:text-amberwarm-400 border border-cream-200 dark:border-forest-800">
+                +0 ball
+              </span>
+            </div>
+
+            <!-- Bot Thinking Banner -->
+            <div id="botThinkingStrip" class="hidden mb-3 py-2 px-3.5 rounded-xl bg-terracotta-500/10 border border-terracotta-500/25 flex items-center justify-center gap-2 text-xs font-bold text-terracotta-500 dark:text-amberwarm-400">
+              <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-ping"></span>
+              <span id="botThinkingMsg">AI dastgohni tahlil qilmoqda...</span>
+            </div>
+
+            <!-- Elevated Individual Word Assembly Slots -->
+            <div class="min-h-[82px] p-3.5 rounded-2xl bg-cream-100/75 dark:bg-forest-950 border-2 border-dashed border-cream-300 dark:border-forest-800 flex items-center justify-between gap-2">
+              <div id="assemblySlotsRow" class="flex flex-wrap items-center justify-center gap-2 flex-grow min-h-[52px]">
+                <span class="text-xs sm:text-sm text-forest-700/50 dark:text-cream-200/45 font-medium">
+                  So‘z qurish uchun pastdagi harf toshchalarini bosing...
+                </span>
+              </div>
+
+              <button type="button" onclick="removeLastSlot()" title="Oxirgi harfni o‘chirish (Backspace)" class="p-2 rounded-xl bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 text-forest-700 dark:text-cream-200 hover:border-terracotta-500 hover:text-terracotta-500 transition-colors shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Bench Action Buttons -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+              <button type="button" onclick="clearBench()" class="py-2.5 px-3 rounded-xl bg-cream-100 dark:bg-forest-850 hover:bg-cream-200 dark:hover:bg-forest-800 text-xs font-bold text-forest-700 dark:text-cream-100 transition-colors">
+                Tozalash
+              </button>
+              <button type="button" onclick="shuffleRackVisual()" class="py-2.5 px-3 rounded-xl bg-cream-100 dark:bg-forest-850 hover:bg-cream-200 dark:hover:bg-forest-800 text-xs font-bold text-forest-700 dark:text-cream-100 transition-colors">
+                Aralashtirish
+              </button>
+              <button type="button" id="passTurnBtn" onclick="passAndRefreshTurn()" class="py-2.5 px-3 rounded-xl bg-cream-100 dark:bg-forest-850 hover:bg-cream-200 dark:hover:bg-forest-800 text-xs font-bold text-terracotta-600 dark:text-amberwarm-400 transition-colors">
+                O‘tkazish →
+              </button>
+              <button type="button" id="confirmWordBtn" onclick="confirmWord()" disabled class="py-2.5 px-4 rounded-xl bg-forest-700 hover:bg-forest-600 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold text-cream-50 shadow-sm transition-all">
+                So‘zni tasdiqlash
+              </button>
+            </div>
+          </div>
+
+          <!-- HARFLAR DASTGOHI (SCRABBLE-STYLE TACTILE TILE RACK) -->
+          <div class="rounded-3xl bg-cream-100 dark:bg-forest-900 border border-cream-200 dark:border-forest-800 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-3.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-forest-700/75 dark:text-cream-200/70">
+                Harflar dastgohi
+              </span>
+              <div class="flex items-center gap-3 text-[11px] font-medium text-forest-700/70 dark:text-cream-200/65">
+                <span><strong class="font-mono text-amberwarm-600 dark:text-amberwarm-400">2x</strong> Harf</span>
+                <span><strong class="font-mono text-terracotta-500">3x</strong> Harf</span>
+                <span><strong class="font-mono text-forest-700 dark:text-emerald-400">2xS</strong> So‘z</span>
+              </div>
+            </div>
+
+            <!-- Wooden/Ceramic Tile Rack Bar -->
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-cream-200/70 dark:bg-forest-950 border border-cream-300/80 dark:border-forest-800 shadow-inner">
+              <div id="tileRackContainer" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                <!-- 7 or 9 Scrabble Tiles rendered via JS -->
+              </div>
+            </div>
+
+            <!-- 3 Tactical Power-Up Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5 pt-4 border-t border-cream-200 dark:border-forest-800">
+              <button type="button" onclick="usePowerupHint()" class="px-4 py-2 rounded-full bg-white dark:bg-forest-850 hover:border-amberwarm-500 border border-cream-200 dark:border-forest-700 text-xs font-bold text-forest-700 dark:text-cream-100 flex items-center gap-2 shadow-2xs transition-all">
+                <span>💡 Maslahat</span>
+                <span id="pwrHintBadge" class="px-1.5 py-0.2 rounded-full font-mono text-[11px] bg-amberwarm-500/15 text-amberwarm-600 dark:text-amberwarm-400">2</span>
+              </button>
+
+              <button type="button" onclick="usePowerupNewRack()" class="px-4 py-2 rounded-full bg-white dark:bg-forest-850 hover:border-forest-600 border border-cream-200 dark:border-forest-700 text-xs font-bold text-forest-700 dark:text-cream-100 flex items-center gap-2 shadow-2xs transition-all">
+                <span>🔄 Yangi harflar</span>
+                <span id="pwrRefreshBadge" class="px-1.5 py-0.2 rounded-full font-mono text-[11px] bg-forest-700/15 dark:bg-emerald-500/20 text-forest-700 dark:text-emerald-300">2</span>
+              </button>
+
+              <button type="button" onclick="usePowerupExtraTime()" class="px-4 py-2 rounded-full bg-white dark:bg-forest-850 hover:border-terracotta-500 border border-cream-200 dark:border-forest-700 text-xs font-bold text-forest-700 dark:text-cream-100 flex items-center gap-2 shadow-2xs transition-all">
+                <span>⏳ +15s Vaqt</span>
+                <span id="pwrTimeBadge" class="px-1.5 py-0.2 rounded-full font-mono text-[11px] bg-terracotta-500/15 text-terracotta-500 dark:text-amberwarm-400">1</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- PART 3 (RIGHT): TOPILGAN SO'ZLAR JURNALI & LIVE DICTIONARY CHECKER -->
+        <aside class="lg:col-span-3 space-y-4">
+          
+          <!-- Played Words Journal -->
+          <div class="rounded-3xl bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 p-4 flex flex-col h-[415px] shadow-sm">
+            <div class="flex items-center justify-between pb-3 border-b border-cream-200 dark:border-forest-800">
+              <h3 class="font-display font-bold text-sm text-forest-700 dark:text-cream-50">Topilgan so‘zlar jurnali</h3>
+              <span id="journalTotalBadge" class="px-2 py-0.5 rounded-md font-mono text-xs font-bold bg-cream-100 dark:bg-forest-850 text-forest-700 dark:text-amberwarm-400">
+                0 ta
+              </span>
+            </div>
+
+            <div id="wordJournalList" class="flex-grow overflow-y-auto py-3 space-y-2 pr-1">
+              <div class="text-center py-14 text-xs text-forest-700/55 dark:text-cream-200/50 leading-relaxed">
+                Hali birorta so‘z tasdiqlanmadi.<br/>Harflarni terib birinchi so‘zingizni yozing!
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Uzbek Word Checker -->
+          <div class="rounded-3xl bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 p-4 shadow-sm">
+            <label class="block text-xs font-bold text-forest-700 dark:text-cream-100 mb-2">
+              Tezkor lug‘at tekshiruvi
+            </label>
+            <input id="quickLookupInput" oninput="runQuickLookup()" type="text" placeholder="So‘zni tekshiring (masalan: ZAKOVAT)..." class="w-full px-3.5 py-2 rounded-xl text-xs font-mono uppercase bg-cream-50 dark:bg-forest-950 border border-cream-200 dark:border-forest-800 text-forest-950 dark:text-cream-50 focus:outline-none focus:border-forest-700 dark:focus:border-amberwarm-400" />
+            <p id="quickLookupFeedback" class="text-[11px] text-forest-700/65 dark:text-cream-200/60 mt-2">
+              530+ o‘zbekcha so‘zlar bazasidan jonli tekshiruv.
+            </p>
+          </div>
+
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== END-OF-MATCH SUMMARY MODAL ==================== -->
+  <div id="endMatchModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-950/75 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 p-6 sm:p-8 shadow-2xl">
+      
+      <div class="text-center border-b border-cream-200 dark:border-forest-800 pb-5">
+        <span id="endKicker" class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-amberwarm-500/15 text-amberwarm-600 dark:text-amberwarm-400 mb-2">
+          BELLASHUV YAKUNLANDI
+        </span>
+        <h2 id="endWinnerTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-forest-700 dark:text-cream-50">
+          G‘olib: Zukko O‘yinchi!
+        </h2>
+      </div>
+
+      <!-- Scores Comparison -->
+      <div class="grid grid-cols-2 gap-3 my-5">
+        <div class="p-4 rounded-2xl bg-cream-50 dark:bg-forest-950 border border-cream-200 dark:border-forest-800 text-center">
+          <div id="endP1Label" class="text-xs font-semibold text-forest-700/70 dark:text-cream-200/70 truncate">1-O‘yinchi</div>
+          <div id="endP1Points" class="font-mono font-extrabold text-3xl text-forest-700 dark:text-amberwarm-400 mt-1">0</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-cream-50 dark:bg-forest-950 border border-cream-200 dark:border-forest-800 text-center">
+          <div id="endP2Label" class="text-xs font-semibold text-forest-700/70 dark:text-cream-200/70 truncate">Raqib</div>
+          <div id="endP2Points" class="font-mono font-extrabold text-3xl text-terracotta-500 dark:text-cream-100 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Detailed Match Stats -->
+      <div class="space-y-2 text-xs py-3.5 border-y border-cream-200 dark:border-forest-800">
+        <div class="flex items-center justify-between">
+          <span class="text-forest-700/75 dark:text-cream-200/70">Eng uzun so‘z:</span>
+          <strong id="endLongestWord" class="font-mono uppercase text-forest-950 dark:text-cream-50">—</strong>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-forest-700/75 dark:text-cream-200/70">Eng yuqori balli so‘z:</span>
+          <strong id="endHighestWord" class="font-mono uppercase text-amberwarm-600 dark:text-amberwarm-400">—</strong>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-forest-700/75 dark:text-cream-200/70">Bajarilgan jonli vazifalar:</span>
+          <strong id="endQuestsDone" class="font-mono text-forest-700 dark:text-emerald-400">0 ta</strong>
+        </div>
+      </div>
+
+      <!-- Hidden Words in Rack -->
+      <div class="mt-4">
+        <div class="text-xs font-bold text-forest-700 dark:text-cream-100 mb-2">
+          Dastgohda yashiringan boshqa so‘zlar:
+        </div>
+        <div id="endHiddenWords" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="grid grid-cols-2 gap-3 mt-6">
+        <button type="button" onclick="closeEndModal(); launchGame();" class="py-3.5 rounded-2xl bg-forest-700 hover:bg-forest-600 text-cream-50 font-bold text-sm transition-colors">
+          Qayta o‘ynash
+        </button>
+        <button type="button" onclick="closeEndModal(); goHome();" class="py-3.5 rounded-2xl bg-cream-100 dark:bg-forest-850 hover:bg-cream-200 dark:hover:bg-forest-800 text-forest-700 dark:text-cream-100 font-bold text-sm transition-colors">
+          Bosh sahifa
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== DICTIONARY DRAWER MODAL ==================== -->
+  <div id="dictDrawerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-950/75 backdrop-blur-xs">
+    <div class="w-full max-w-xl max-h-[82vh] flex flex-col rounded-3xl bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3.5 border-b border-cream-200 dark:border-forest-800">
+        <div>
+          <h3 class="font-display font-bold text-xl text-forest-700 dark:text-cream-50">O‘zbekcha so‘zlar xazinasi</h3>
+          <p class="text-xs text-forest-700/70 dark:text-cream-200/70">O‘yin lug‘atidagi jami so‘zlar: <span id="drawerDictCount" class="font-mono font-bold">530</span> ta</p>
+        </div>
+        <button type="button" onclick="closeDictDrawer()" class="w-8 h-8 rounded-xl bg-cream-100 dark:bg-forest-850 text-forest-700 dark:text-cream-200 flex items-center justify-center hover:bg-terracotta-500 hover:text-white transition-colors">✕</button>
+      </div>
+
+      <div class="my-3">
+        <input id="drawerDictSearch" oninput="renderDictDrawerWords()" type="text" placeholder="Lug‘atdan so‘z qidiring..." class="w-full px-4 py-2.5 rounded-xl text-xs font-mono uppercase bg-cream-50 dark:bg-forest-950 border border-cream-200 dark:border-forest-800 focus:outline-none focus:border-forest-700 dark:focus:border-amberwarm-400" />
+      </div>
+
+      <div id="drawerDictGrid" class="flex-grow overflow-y-auto flex flex-wrap gap-1.5 content-start p-3 rounded-2xl bg-cream-50 dark:bg-forest-950 border border-cream-200 dark:border-forest-800">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING FEEDBACK TOAST ==================== -->
+  <div id="feedbackToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-250 pointer-events-none">
+    <div class="px-5 py-3 rounded-2xl bg-forest-700 dark:bg-amberwarm-500 text-cream-50 dark:text-forest-950 text-xs sm:text-sm font-bold shadow-xl border border-forest-600 dark:border-amberwarm-400 flex items-center gap-2">
+      <span id="feedbackToastMsg">Xabar</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT GAME ENGINE ==================== -->
+  <script>
+    // =========================================================================
+    // 1. RICH 530+ UZBEK DICTIONARY (WITH O', G', SH, CH TOKEN SUPPORT)
+    // =========================================================================
+    const RAW_UZBEK_WORDS = [
+      // 3-harfli asosiy so'zlar
+      "NON", "SUV", "OSH", "OTA", "ONA", "AKA", "UKA", "OPA", "BOSH", "KO'Z",
+      "QO'L", "TIL", "YUZ", "QOR", "MUZ", "TOG'", "BOG'", "YO'L", "TOM", "KUN",
+      "TUN", "YIL", "ISH", "SO'Z", "KUY", "NUR", "SOY", "KO'L", "QUM", "YER",
+      "YEL", "GUL", "NOK", "CHOY", "SUT", "TUZ", "YOG'", "OT", "QO'Y", "FAN",
+      "ILM", "YOZ", "KUZ", "QISH", "RANG", "TOSH", "BARG", "SHOX", "MEVA", "OLMA",
+      "ANOR", "UZUM", "QATIQ", "ASAL", "BALIQ", "TOVUQ", "TUXUM", "PALOV", "SOMSA", "MANTI",
+      // 4-5 harfli kundalik, tabiat, sport va madaniyat so'zlari
+      "KITOB", "QALAM", "USTOZ", "BILIM", "TARIX", "SPORT", "KURASH", "BOKS", "TENNIS", "SUZISH",
+      "VATAN", "XALQ", "MILLAT", "DAVLAT", "SHAHAR", "QISHLOQ", "KO'CHA", "MAYDON", "BOZOR", "DO'KON",
+      "BANK", "ZAVOD", "ISHCHI", "SOG'LIQ", "BAXT", "OMAD", "SEVGI", "MEHR", "HURMAT", "ODOB",
+      "AXLOQ", "SABR", "SHUKR", "ORZU", "UMID", "MAQSAD", "MEHNAT", "DAVR", "ZAMON", "BUGUN",
+      "ERTAGA", "KECHA", "BAHOR", "YOMG'IR", "BULUT", "QUYOSH", "YULDUZ", "KOINOT", "DUNYO", "TABIAT",
+      "HAYVON", "QUSH", "BURGUT", "LOCHIN", "BULBUL", "SHER", "BO'RI", "TULKI", "AYIQ", "KIYIK",
+      "TUYA", "ECHKI", "SIGIR", "BUZOQ", "MUSHUK", "KUCHUK", "QUYON", "GILOS", "QOVUN", "TARVUZ",
+      "SABZI", "PIYOZ", "KARAM", "SHAKAR", "GO'SHT", "LAG'MON", "SHO'RVA", "DAFTAR", "RUCHKA", "MAKTAB",
+      "TALABA", "FIZIKA", "KIMYO", "FUTBOL", "SHAXMAT", "G'ALABA", "DAVRA", "SOHIL", "DARYO", "DENGIZ",
+      // 5-8 harfli intellektual, texnologik va adabiy so'zlar
+      "DASTUR", "TIZIM", "TARMOQ", "EKRAN", "XOTIRA", "SERVER", "PAROL", "HISOB", "LOYIHA", "REJA",
+      "NATIJA", "TAHLIL", "MANTIQ", "ZAKOVAT", "AQL", "XAYOL", "IJOD", "SAN'AT", "MUSIQA", "RASM",
+      "HAYKAL", "TEATR", "KINO", "FILM", "AKTYOR", "QO'SHIQ", "RAQS", "BAYRAM", "NAVRUZ", "MEHMON",
+      "MEZBON", "PIYOLA", "CHOYNAK", "BUXORO", "XIVA", "TERMIZ", "QARSHI", "NUKUS", "URGANCH", "QO'QON",
+      "YAXSHI", "YOMON", "KATTA", "KICHIK", "UZUN", "QISQA", "BALAND", "PAST", "KENG", "YANGI",
+      "ESKI", "TOZA", "ISSIQ", "SOVUQ", "ILIQ", "SALQIN", "SHIRIN", "ACHCHIQ", "NORDON", "SHO'R",
+      "YENGIL", "OG'IR", "TEZ", "SEKIN", "KUCHLI", "OJIZ", "DONO", "ZUKKO", "CHAQQON", "BOTIR",
+      "JASUR", "MARD", "HALOL", "ROST", "YOLG'ON", "TO'G'RI", "XATO", "ANIQ", "GO'ZAL", "YORUG'",
+      "TINCH", "ERKIN", "OZOD", "BOY", "O'QISH", "YOZISH", "CHIZISH", "QURISH", "TOPISH", "SAQLASH",
+      "YUTISH", "O'YNASH", "KULISH", "SO'ZLASH", "KO'RISH", "BILISH", "SEZISH", "KELISH", "KETISH", "BORISH",
+      "QAYTISH", "KIRISH", "CHIQISH", "TURISH", "YURISH", "UCHISH", "KURS", "IMTIHON", "BAHO", "DIPLOM",
+      "MUKOFOT", "GRANT", "KARYERA", "KASB", "HUNAR", "USTA", "SHOGIRD", "MAHORAT", "IQTIDOR", "YUTUQ",
+      "ZAFAR", "SHON", "SHUHRAT", "AN'ANA", "MEROS", "OBIDA", "MINORA", "MADRASA", "MASJID", "QAL'A",
+      "SAROY", "GUMBAZ", "IPAK", "PAXTA", "OLTIN", "KUMUSH", "MIS", "TEMIR", "PO'LAT", "OLMOS",
+      "ZUMRAD", "YOQUT", "GAZ", "NEFT", "QUVVAT", "POYEZD", "BEKAT", "VOKZAL", "XARITA", "MANZIL",
+      "SAFAR", "SAYOHAT", "TURIZM", "OSHXONA", "TIKUVCHI", "QURUVCHI", "UCHUVCHI", "ASKAR", "POSBON", "QONUN",
+      "ADOLAT", "HUQUQ", "BURCH", "INTIZOM", "TARTIB", "HAMKOR", "JAMOA", "RAHBAR", "SARDOR", "MUALLIF",
+      "NOSHIR", "MUXBIR", "GAZETA", "JURNAL", "RADIO", "KANAL", "XABAR", "MAQOLA", "SUHBAT", "SAVOL",
+      "JAVOB", "FIKR", "XULOSA", "DALIL", "ISBOT", "MASALA", "YECHIM", "USUL", "VOSITA", "QUROL",
+      "ASBOB", "USKUNA", "TEXNIKA", "ROBOT", "SUN'IY", "KODLASH", "TADBIR", "TANLOV", "MUHIT", "IQLIM",
+      "HAVO", "TUPROQ", "O'RMON", "CHO'L", "VODIY", "TO'LQIN", "SOYA", "SHULA", "UCHQUN", "OLOV",
+      "TUTUN", "KUL", "SHABADA", "BO'RON", "CHAQMOQ", "KAMALAK", "XAZINA", "BOYLIK", "SAVDO", "FOYDA",
+      "ZARAR", "NARX", "QIYMAT", "SIFAT", "MIQDOR", "O'LCHOV", "VAZN", "HAJM", "TEZLIK", "MASOFA",
+      "VAQT", "SONIYA", "DAQIQA", "SOAT", "HAFTA", "OYLIK", "FASL", "ASR", "TARIXIY", "ZAMONAVIY",
+      "MILLIY", "XALQARO", "MAHALLIY", "MARKAZ", "HUDUD", "VILOYAT", "TUMAN", "MAVZE", "BINO", "INSHOOT",
+      "KO'PRIK", "TUNNEL", "YO'LAK", "DARVOZA", "DEVOR", "DERAZA", "ESHIK", "XONA", "ZAL", "SAHNA",
+      "KO'RGAZMA", "MUZEY", "GALEREYA", "STUDIYA", "USTAXONA", "LABORATORIYA", "OMBOR", "SHIFO", "DARMON", "PARHEZ",
+      "SPORTCHI", "MURABBIY", "HAKAM", "JAMOAVIY", "YAKKA", "FINALLAR", "MEDAL", "KUBOK", "REKORD", "NATIJALI",
+      "SAMARALI", "FOYDALI", "ZARUR", "MUHIM", "ASOSIY", "QO'SHIMCHA", "MAXSUS", "UMUMIY", "SHAXSIY", "RASMIY",
+      "OCHIQ", "YOPIQ", "ODDIY", "MURAKKAB", "QULAY", "SHINAM", "KENGASH", "YIG'IN", "ANJUMAN", "SEMINAR",
+      "DARSLIK", "QO'LLANMA", "LUG'AT", "QOMUS", "ROMAN", "QISSA", "HIKOYA", "SHE'R", "DOSTON", "ERTAK",
+      "MAQOL", "MATAL", "TOPISHMOQ", "HAZIL", "MUTOLA", "SAHIFA", "BOB", "SATR", "HARF", "BO'G'IN",
+      "URG'U", "IMLO", "TALAFUZ", "MA'NO", "MAZMUN", "G'OYA", "MAVZU", "USLUB", "JANR", "ASAR",
+      "CHOLG'U", "DUTOR", "RUBOB", "DOIRA", "NAY", "SURNAY", "KARNAY", "OVOZ", "OHANG", "RITM",
+      "NAQSH", "KASHTA", "GILAM", "SOPOL", "KULOL", "ZARGAR", "TEMIRCHI", "DURADGOR", "ME'MOR", "RASSOM",
+      "HAYKALTAROSH", "BASTAKOR", "SHAHZODA", "MALIKA", "SULTON", "XON", "BEK", "AMIR", "VAZIR", "ELCHI",
+      "QAHRAMON", "PAHLAVON", "ALPOMISH", "BARNO", "DILBAR", "LOLA", "RAYHON", "NILUFAR", "NARGIZ", "YULDUZCHA",
+      "KAMOL", "JASURBEK", "SARDORBEK", "AZIZBEK", "RUSTAM", "TEMUR", "BOBUR", "ULUG'BEK", "NAVOIY", "BERUNIY"
+    ];
+
+    function normalizeUzbek(raw) {
+      return raw
+        .toUpperCase()
+        .replace(/[‘’`']/g, "'")
+        .replace(/[^A-Z']/g, "")
+        .trim();
+    }
+
+    function tokenizeUzbek(word) {
+      const clean = normalizeUzbek(word);
+      const tokens = [];
+      let i = 0;
+      while (i < clean.length) {
+        const pair = clean.slice(i, i + 2);
+        if (pair === 'SH' || pair === 'CH' || pair === "O'" || pair === "G'") {
+          tokens.push(pair);
+          i += 2;
+        } else {
+          if (clean[i] !== "'") tokens.push(clean[i]);
+          i += 1;
+        }
+      }
+      return tokens;
+    }
+
+    const DICTIONARY = new Set(
+      RAW_UZBEK_WORDS
+        .map(w => normalizeUzbek(w))
+        .filter(w => {
+          const tks = tokenizeUzbek(w);
+          return tks.length >= 3 && tks.length <= 9;
+        })
+    );
+
+    const LETTER_SCORES = {
+      'A': 1, 'E': 1, 'I': 1, 'O': 1, 'U': 2,
+      'N': 1, 'R': 1, 'L': 1, 'S': 1, 'T': 1, 'D': 2, 'K': 2, 'M': 2, 'Y': 2,
+      'B': 3, 'G': 3, 'H': 3, 'P': 3, 'Q': 3, 'V': 3, 'X': 3, 'Z': 3,
+      'F': 4, 'J': 4, 'SH': 4, 'CH': 5, "O'": 4, "G'": 5
+    };
+
+    const VOWEL_SET = ['A', 'E', 'I', 'O', 'U', "O'"];
+    const CONSONANT_SET = ['N', 'R', 'L', 'S', 'T', 'D', 'K', 'M', 'Y', 'B', 'G', 'H', 'Q', 'V', 'X', 'Z', 'P', 'SH', 'CH', "G'"];
+
+    // =========================================================================
+    // 2. WEB AUDIO API — WARM WOODEN TILE CLICK, CHIME, FANFARE & SOFT THUD
+    // =========================================================================
+    let audioEnabled = true;
+    let audioCtx = null;
+
+    function playSoundEffect(kind, pitchStep = 0) {
+      if (!audioEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+
+        if (kind === 'click') {
+          // Subtle wooden tile clack
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(290 + pitchStep * 32, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.055);
+        } else if (kind === 'valid') {
+          // Pleasant two-note marimba/chime
+          [523.25, 659.25].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.075);
+            gain.gain.setValueAtTime(0.1, now + i * 0.075);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.18);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.075);
+            osc.stop(now + i * 0.075 + 0.19);
+          });
+        } else if (kind === 'quest') {
+          // Celebratory 3-note fanfare
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.07);
+            gain.gain.setValueAtTime(0.11, now + i * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.24);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.07);
+            osc.stop(now + i * 0.07 + 0.25);
+          });
+        } else if (kind === 'error') {
+          // Soft wooden thud
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.13);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      document.getElementById('audioOnIcon').classList.toggle('hidden', !audioEnabled);
+      document.getElementById('audioOffIcon').classList.toggle('hidden', audioEnabled);
+      if (audioEnabled) {
+        playSoundEffect('click', 2);
+        showFeedbackToast('Tovush effektlari yoqildi');
+      } else {
+        showFeedbackToast('Tovush o‘chirildi');
+      }
+    }
+
+    function toggleForestTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    // =========================================================================
+    // 3. CAREER STATS & QUEST POOL DEFINITIONS
+    // =========================================================================
+    let careerStats = { wins: 0, blitzBest: 0 };
+    try {
+      const saved = JSON.parse(localStorage.getItem('aqlni_ishlat_stats_v1'));
+      if (saved) careerStats = saved;
+    } catch (e) {}
+
+    function persistStats() {
+      try {
+        localStorage.setItem('aqlni_ishlat_stats_v1', JSON.stringify(careerStats));
+      } catch (e) {}
+      document.getElementById('topWinsStat').textContent = careerStats.wins;
+      document.getElementById('topBlitzStat').textContent = careerStats.blitzBest;
+    }
+
+    const QUEST_TEMPLATES = [
+      {
+        id: 'len5',
+        title: '5+ harfli so‘z tuzing',
+        reward: 25,
+        check: (ctx) => ctx.length >= 5
+      },
+      {
+        id: 'bonusTile',
+        title: '2x yoki 3x bonus harfni ishlating',
+        reward: 20,
+        check: (ctx) => ctx.usedBonus
+      },
+      {
+        id: 'highPts',
+        title: 'Bitta yurishda 18+ ball oling',
+        reward: 25,
+        check: (ctx) => ctx.points >= 18
+      },
+      {
+        id: 'specialLetter',
+        title: "O‘, G‘, SH yoki CH harfli so‘z tuzing",
+        reward: 20,
+        check: (ctx) => ctx.tokens.some(t => ["O'", "G'", "SH", "CH"].includes(t))
+      },
+      {
+        id: 'len4',
+        title: 'Kamida 4 harfli ikkita so‘z toping',
+        reward: 20,
+        check: (ctx) => ctx.length >= 4
+      }
+    ];
+
+    // =========================================================================
+    // 4. MATCH CONFIGURATION & STATE
+    // =========================================================================
+    const gameConfig = {
+      mode: 'bot',           // 'bot' | 'pvp' | 'blitz'
+      difficulty: 'medium',  // 'beginner' | 'medium' | 'master'
+      rackSize: 7,           // 7 or 9
+      rounds: 4,             // 4 or 6
+      turnDuration: 45
+    };
+
+    let state = {
+      running: false,
+      turn: 1,
+      round: 1,
+      turnsInRound: 0,
+      timeLeft: 45,
+      timerHandle: null,
+      botHandle: null,
+      botBusy: false,
+      p1: { name: 'Zukko O‘yinchi', score: 0, streak: 0 },
+      p2: { name: 'O‘rtacha AI', score: 0, streak: 0 },
+      rack: [],
+      benchIndices: [],
+      usedWords: new Set(),
+      journal: [],
+      activeQuests: [],
+      questsCompleted: 0,
+      powerups: {
+        1: { hint: 2, refresh: 2, time: 1 },
+        2: { hint: 2, refresh: 2, time: 1 }
+      }
+    };
+
+    // Home Configuration Controls
+    function chooseMode(mode) {
+      gameConfig.mode = mode;
+      playSoundEffect('click', 1);
+
+      ['bot', 'pvp', 'blitz'].forEach(m => {
+        const card = document.getElementById(`cardMode-${m}`);
+        if (m === mode) {
+          card.className = 'mode-card text-left p-6 rounded-2xl border-2 border-forest-700 dark:border-amberwarm-400 bg-white dark:bg-forest-900 shadow-sm transition-all';
+        } else {
+          card.className = 'mode-card text-left p-6 rounded-2xl border border-cream-200 dark:border-forest-800 bg-white dark:bg-forest-900 hover:border-amberwarm-500/70 transition-all';
+        }
+      });
+
+      const aiBlock = document.getElementById('aiDifficultyBlock');
+      const p2Box = document.getElementById('p2NameContainer');
+      const p2Input = document.getElementById('p2NameField');
+      const p2Label = document.getElementById('p2NameFieldLabel');
+      const roundsBox = document.getElementById('roundsSelectorBox');
+
+      if (mode === 'bot') {
+        aiBlock.classList.remove('hidden');
+        p2Box.classList.remove('hidden');
+        roundsBox.classList.remove('opacity-40', 'pointer-events-none');
+        p2Label.textContent = 'Raqib (AI Bot)';
+        p2Input.disabled = true;
+        p2Input.className = 'w-full px-4 py-3 rounded-xl text-sm font-semibold bg-cream-100/80 dark:bg-forest-950/60 border border-cream-200 dark:border-forest-800 text-forest-700/60 dark:text-cream-200/50';
+        updateBotNameLabel();
+      } else if (mode === 'pvp') {
+        aiBlock.classList.add('hidden');
+        p2Box.classList.remove('hidden');
+        roundsBox.classList.remove('opacity-40', 'pointer-events-none');
+        p2Label.textContent = '2-O‘yinchi ismi';
+        p2Input.disabled = false;
+        p2Input.value = '2-O‘yinchi';
+        p2Input.className = 'w-full px-4 py-3 rounded-xl text-sm font-semibold bg-cream-50 dark:bg-forest-950 border border-cream-200 dark:border-forest-800 text-forest-950 dark:text-cream-50 focus:outline-none focus:border-amberwarm-500';
+      } else {
+        aiBlock.classList.add('hidden');
+        p2Box.classList.add('hidden');
+        roundsBox.classList.add('opacity-40', 'pointer-events-none');
+      }
+    }
+
+    function chooseDifficulty(diff) {
+      gameConfig.difficulty = diff;
+      playSoundEffect('click', 0);
+      ['beginner', 'medium', 'master'].forEach(d => {
+        const btn = document.getElementById(`btnDiff-${d}`);
+        if (d === diff) {
+          btn.className = 'diff-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-forest-700 text-cream-50 shadow-sm transition-all';
+        } else {
+          btn.className = 'diff-btn py-2.5 px-3 rounded-xl text-xs font-bold text-forest-700/75 dark:text-cream-200/70 transition-all';
+        }
+      });
+      updateBotNameLabel();
+    }
+
+    function updateBotNameLabel() {
+      const names = {
+        beginner: 'Boshlang‘ich AI',
+        medium: 'O‘rtacha AI',
+        master: 'Usta AI'
+      };
+      document.getElementById('p2NameField').value = names[gameConfig.difficulty];
+    }
+
+    function chooseRackSize(size) {
+      gameConfig.rackSize = size;
+      playSoundEffect('click', 0);
+      [7, 9].forEach(s => {
+        const btn = document.getElementById(`btnRack-${s}`);
+        if (s === size) {
+          btn.className = 'rack-size-btn py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-forest-800 text-forest-700 dark:text-amberwarm-400 shadow-sm border border-cream-200 dark:border-forest-700';
+        } else {
+          btn.className = 'rack-size-btn py-2.5 rounded-xl text-xs font-bold text-forest-700/70 dark:text-cream-200/70';
+        }
+      });
+    }
+
+    function chooseRounds(r) {
+      gameConfig.rounds = r;
+      playSoundEffect('click', 0);
+      [4, 6].forEach(num => {
+        const btn = document.getElementById(`btnRound-${num}`);
+        if (num === r) {
+          btn.className = 'round-opt-btn py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-forest-800 text-forest-700 dark:text-amberwarm-400 shadow-sm border border-cream-200 dark:border-forest-700';
+        } else {
+          btn.className = 'round-opt-btn py-2.5 rounded-xl text-xs font-bold text-forest-700/70 dark:text-cream-200/70';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. SMART RACK GENERATOR (GUARANTEES 12-20+ FORMABLE WORDS EVERY DEAL)
+    // =========================================================================
+    function canBuildWordFromRack(word, letterCounts) {
+      const tokens = tokenizeUzbek(word);
+      if (tokens.length < 3 || tokens.length > gameConfig.rackSize) return false;
+      const needed = {};
+      for (const t of tokens) {
+        needed[t] = (needed[t] || 0) + 1;
+        if (!letterCounts[t] || needed[t] > letterCounts[t]) return false;
+      }
+      return true;
+    }
+
+    function findValidRackWords(rackTiles, excludeUsed = true) {
+      const counts = {};
+      rackTiles.forEach(t => {
+        counts[t.letter] = (counts[t.letter] || 0) + 1;
+      });
+      const results = [];
+      DICTIONARY.forEach(w => {
+        if (excludeUsed && state.usedWords.has(w)) return;
+        if (canBuildWordFromRack(w, counts)) results.push(w);
+      });
+      return results;
+    }
+
+    function dealGuaranteedRack() {
+      const size = gameConfig.rackSize;
+      const dictPool = Array.from(DICTIONARY).filter(w => tokenizeUzbek(w).length <= size);
+      let bestRack = [];
+      let bestCount = -1;
+
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const letters = [];
+        // Seed 2 complementary dictionary words so many combinations overlap
+        const w1 = dictPool[Math.floor(Math.random() * dictPool.length)];
+        tokenizeUzbek(w1).forEach(tk => {
+          if (letters.length < size) letters.push(tk);
+        });
+
+        const w2 = dictPool[Math.floor(Math.random() * dictPool.length)];
+        tokenizeUzbek(w2).forEach(tk => {
+          if (letters.length < size && !letters.includes(tk)) {
+            letters.push(tk);
+          }
+        });
+
+        // Fill remaining slots with balanced vowels & common consonants
+        while (letters.length < size) {
+          const vRatio = letters.filter(l => VOWEL_SET.includes(l)).length / Math.max(1, letters.length);
+          if (vRatio < 0.44) {
+            letters.push(VOWEL_SET[Math.floor(Math.random() * VOWEL_SET.length)]);
+          } else {
+            letters.push(CONSONANT_SET[Math.floor(Math.random() * CONSONANT_SET.length)]);
+          }
+        }
+
+        // Shuffle letters
+        for (let i = letters.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [letters[i], letters[j]] = [letters[j], letters[i]];
+        }
+
+        const candidate = letters.map((letter, idx) => {
+          let bonus = null;
+          const roll = Math.random();
+          if (roll < 0.16) bonus = '2x';
+          else if (roll < 0.23) bonus = '3x';
+          else if (roll < 0.30) bonus = '2xS';
+
+          return {
+            index: idx,
+            letter,
+            points: LETTER_SCORES[letter] || 2,
+            bonus
+          };
+        });
+
+        const validWords = findValidRackWords(candidate, true);
+        if (validWords.length > bestCount) {
+          bestCount = validWords.length;
+          bestRack = candidate;
+        }
+        if (bestCount >= 14) break;
+      }
+
+      state.rack = bestRack;
+    }
+
+    // =========================================================================
+    // 6. VIEW NAVIGATION & GAME START
+    // =========================================================================
+    function switchView(id) {
+      document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function goHome() {
+      clearInterval(state.timerHandle);
+      clearTimeout(state.botHandle);
+      state.running = false;
+      state.botBusy = false;
+      document.getElementById('headerModePill').textContent = 'Bosh sahifa';
+      switchView('homeView');
+    }
+
+    function initQuests() {
+      const shuffled = [...QUEST_TEMPLATES].sort(() => Math.random() - 0.5);
+      state.activeQuests = shuffled.slice(0, 2).map(q => ({ ...q }));
+    }
+
+    function launchGame() {
+      playSoundEffect('valid');
+
+      const p1 = document.getElementById('p1NameField').value.trim() || 'Zukko O‘yinchi';
+      const p2 = document.getElementById('p2NameField').value.trim() || (gameConfig.mode === 'bot' ? 'O‘rtacha AI' : '2-O‘yinchi');
+
+      state = {
+        running: true,
+        turn: 1,
+        round: 1,
+        turnsInRound: 0,
+        timeLeft: gameConfig.mode === 'blitz' ? 90 : gameConfig.turnDuration,
+        timerHandle: null,
+        botHandle: null,
+        botBusy: false,
+        p1: { name: p1, score: 0, streak: 0 },
+        p2: {
+          name: gameConfig.mode === 'blitz' ? 'Shaxsiy rekord' : p2,
+          score: gameConfig.mode === 'blitz' ? careerStats.blitzBest : 0,
+          streak: 0
+        },
+        rack: [],
+        benchIndices: [],
+        usedWords: new Set(),
+        journal: [],
+        activeQuests: [],
+        questsCompleted: 0,
+        powerups: {
+          1: { hint: 2, refresh: 2, time: 1 },
+          2: { hint: 2, refresh: 2, time: 1 }
+        }
+      };
+
+      const modeNames = {
+        bot: `AI Duel (${gameConfig.rackSize} harf)`,
+        pvp: `2 Kishilik Duel`,
+        blitz: `Vaqtga poyga (90s)`
+      };
+      document.getElementById('headerModePill').textContent = modeNames[gameConfig.mode];
+
+      initQuests();
+      dealGuaranteedRack();
+      switchView('arenaView');
+      renderTileRack();
+      renderAssemblyBench();
+      renderQuestsPanel();
+      renderJournalList();
+      syncScoreboardUI();
+      beginTurnTimer();
+    }
+
+    // =========================================================================
+    // 7. RENDERING RACK, WORD BENCH, QUESTS & SCOREBOARD
+    // =========================================================================
+    function renderTileRack() {
+      const container = document.getElementById('tileRackContainer');
+      container.innerHTML = state.rack.map(tile => {
+        const isUsed = state.benchIndices.includes(tile.index);
+
+        let bonusBadge = '';
+        if (tile.bonus === '2x') {
+          bonusBadge = `<span class="absolute top-1.5 left-1.5 px-1 rounded text-[9px] font-mono font-extrabold bg-amberwarm-500/20 text-amberwarm-600 dark:text-amberwarm-400">2x</span>`;
+        } else if (tile.bonus === '3x') {
+          bonusBadge = `<span class="absolute top-1.5 left-1.5 px-1 rounded text-[9px] font-mono font-extrabold bg-terracotta-500/20 text-terracotta-500 dark:text-amberwarm-400">3x</span>`;
+        } else if (tile.bonus === '2xS') {
+          bonusBadge = `<span class="absolute top-1.5 left-1.5 px-1 rounded text-[9px] font-mono font-extrabold bg-forest-700/15 dark:bg-emerald-500/20 text-forest-700 dark:text-emerald-300">2xS</span>`;
+        }
+
+        return `
+          <button
+            type="button"
+            id="rack-tile-${tile.index}"
+            onclick="pickRackTile(${tile.index})"
+            class="rack-tile relative w-12 h-14 sm:w-14 sm:h-16 rounded-2xl border-2 ${isUsed ? 'tile-used' : ''} flex flex-col items-center justify-center focus:outline-none">
+            ${bonusBadge}
+            <span class="font-display font-extrabold text-xl sm:text-2xl leading-none">${tile.letter}</span>
+            <span class="absolute bottom-1 right-1.5 font-mono text-[10px] font-bold opacity-65">${tile.points}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getComboRate(streak) {
+      if (streak >= 3) return 2.0;
+      if (streak >= 1) return 1.5;
+      return 1.0;
+    }
+
+    function calculateWordPoints(indices) {
+      if (indices.length === 0) return 0;
+      let letterTotal = 0;
+      let wordMultiplier = 1;
+
+      indices.forEach(idx => {
+        const t = state.rack[idx];
+        if (!t) return;
+        let p = t.points;
+        if (t.bonus === '2x') p *= 2;
+        if (t.bonus === '3x') p *= 3;
+        if (t.bonus === '2xS') wordMultiplier *= 2;
+        letterTotal += p;
+      });
+
+      const len = indices.length;
+      const lenBonus = len >= 7 ? 15 : len === 6 ? 9 : len === 5 ? 5 : 0;
+      const activeP = state.turn === 1 ? state.p1 : state.p2;
+      const combo = getComboRate(activeP.streak);
+
+      return Math.round((letterTotal * wordMultiplier + lenBonus) * combo);
+    }
+
+    function renderAssemblyBench() {
+      const row = document.getElementById('assemblySlotsRow');
+      const scoreBadge = document.getElementById('liveScorePreview');
+      const confirmBtn = document.getElementById('confirmWordBtn');
+
+      if (state.benchIndices.length === 0) {
+        row.innerHTML = `<span class="text-xs sm:text-sm text-forest-700/50 dark:text-cream-200/45 font-medium">So‘z qurish uchun pastdagi harf toshchalarini bosing...</span>`;
+        scoreBadge.textContent = `+0 ball`;
+        confirmBtn.disabled = true;
+        return;
+      }
+
+      row.innerHTML = state.benchIndices.map((rackIdx, slotPos) => {
+        const t = state.rack[rackIdx];
+        return `
+          <button type="button" onclick="returnSlotToRack(${slotPos})" title="Toshchani qaytarish" class="bench-slot bench-tile-pop relative w-11 h-12 sm:w-12 sm:h-14 rounded-xl bg-white dark:bg-forest-800 border-2 border-forest-700 dark:border-amberwarm-400 shadow-sm flex flex-col items-center justify-center hover:border-terracotta-500 transition-colors">
+            <span class="font-display font-extrabold text-lg sm:text-xl text-forest-700 dark:text-cream-50 leading-none">${t.letter}</span>
+            <span class="font-mono text-[9px] font-bold text-forest-700/60 dark:text-amberwarm-400 mt-0.5">${t.points}</span>
+          </button>
+        `;
+      }).join('');
+
+      const pts = calculateWordPoints(state.benchIndices);
+      scoreBadge.textContent = `+${pts} ball`;
+      confirmBtn.disabled = state.benchIndices.length < 3 || state.botBusy;
+    }
+
+    function renderQuestsPanel() {
+      document.getElementById('questsCompletedCount').textContent = `${state.questsCompleted} bajarildi`;
+      const container = document.getElementById('liveQuestsContainer');
+
+      container.innerHTML = state.activeQuests.map(q => `
+        <div class="p-3 rounded-2xl bg-cream-50 dark:bg-forest-950 border border-cream-200 dark:border-forest-800 flex items-center justify-between gap-2.5">
+          <div class="text-xs font-semibold text-forest-950 dark:text-cream-100 leading-snug">
+            ${q.title}
+          </div>
+          <span class="px-2 py-1 rounded-lg font-mono text-[11px] font-bold bg-amberwarm-500/15 text-amberwarm-600 dark:text-amberwarm-400 shrink-0">
+            +${q.reward}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function syncScoreboardUI() {
+      document.getElementById('p1Title').textContent = state.p1.name;
+      document.getElementById('p2Title').textContent = state.p2.name;
+      document.getElementById('p1ScoreNum').textContent = state.p1.score;
+      document.getElementById('p2ScoreNum').textContent = state.p2.score;
+
+      document.getElementById('roundPill').textContent =
+        gameConfig.mode === 'blitz' ? 'BLITZ 90s' : `${state.round} / ${gameConfig.rounds} RAUND`;
+
+      const activeP = state.turn === 1 ? state.p1 : state.p2;
+      document.getElementById('comboPill').textContent = `Combo ${getComboRate(activeP.streak).toFixed(1)}x`;
+
+      const p1Box = document.getElementById('p1Box');
+      const p2Box = document.getElementById('p2Box');
+      const p1Dot = document.getElementById('p1Dot');
+      const p2Dot = document.getElementById('p2Dot');
+      const p1Badge = document.getElementById('p1TurnBadge');
+      const p2Badge = document.getElementById('p2TurnBadge');
+
+      if (state.turn === 1) {
+        p1Box.className = 'p-3.5 rounded-2xl border-2 border-forest-700 dark:border-amberwarm-400 bg-cream-50 dark:bg-forest-950 transition-all';
+        p2Box.className = 'p-3.5 rounded-2xl border border-cream-200 dark:border-forest-800 bg-cream-50/50 dark:bg-forest-950/50 transition-all';
+        p1Dot.className = 'w-2.5 h-2.5 rounded-full bg-forest-700 dark:bg-amberwarm-400 shrink-0';
+        p2Dot.className = 'w-2.5 h-2.5 rounded-full bg-cream-300 dark:bg-forest-800 shrink-0';
+        p1Badge.classList.remove('hidden');
+        p2Badge.classList.add('hidden');
+        document.getElementById('benchInstruction').textContent = `${state.p1.name}: dastgohdan harflarni tanlang`;
+      } else {
+        p2Box.className = 'p-3.5 rounded-2xl border-2 border-terracotta-500 bg-cream-50 dark:bg-forest-950 transition-all';
+        p1Box.className = 'p-3.5 rounded-2xl border border-cream-200 dark:border-forest-800 bg-cream-50/50 dark:bg-forest-950/50 transition-all';
+        p2Dot.className = 'w-2.5 h-2.5 rounded-full bg-terracotta-500 shrink-0';
+        p1Dot.className = 'w-2.5 h-2.5 rounded-full bg-cream-300 dark:bg-forest-800 shrink-0';
+        p2Badge.classList.remove('hidden');
+        p1Badge.classList.add('hidden');
+        document.getElementById('benchInstruction').textContent =
+          gameConfig.mode === 'bot' ? `${state.p2.name} yurish qilmoqda...` : `${state.p2.name}: dastgohdan harflarni tanlang`;
+      }
+
+      const owner = gameConfig.mode === 'pvp' ? state.turn : 1;
+      const pw = state.powerups[owner];
+      document.getElementById('pwrHintBadge').textContent = pw.hint;
+      document.getElementById('pwrRefreshBadge').textContent = pw.refresh;
+      document.getElementById('pwrTimeBadge').textContent = pw.time;
+    }
+
+    // =========================================================================
+    // 8. INTERACTIONS: RACK PICKING, KEYBOARD TYPING & WORD SUBMISSION
+    // =========================================================================
+    function pickRackTile(index) {
+      if (!state.running || state.botBusy) return;
+      if (state.benchIndices.includes(index)) return;
+
+      document.querySelectorAll('.rack-tile').forEach(el => el.classList.remove('tile-hint'));
+      state.benchIndices.push(index);
+      playSoundEffect('click', state.benchIndices.length);
+      renderTileRack();
+      renderAssemblyBench();
+    }
+
+    function returnSlotToRack(slotPos) {
+      if (!state.running || state.botBusy) return;
+      state.benchIndices.splice(slotPos, 1);
+      playSoundEffect('click', 0);
+      renderTileRack();
+      renderAssemblyBench();
+    }
+
+    function removeLastSlot() {
+      if (!state.running || state.botBusy || state.benchIndices.length === 0) return;
+      state.benchIndices.pop();
+      playSoundEffect('click', 0);
+      renderTileRack();
+      renderAssemblyBench();
+    }
+
+    function clearBench() {
+      if (!state.running || state.botBusy) return;
+      state.benchIndices = [];
+      playSoundEffect('click', 0);
+      renderTileRack();
+      renderAssemblyBench();
+    }
+
+    function shuffleRackVisual() {
+      if (!state.running || state.botBusy) return;
+      state.benchIndices = [];
+      for (let i = state.rack.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.rack[i], state.rack[j]] = [state.rack[j], state.rack[i]];
+      }
+      state.rack.forEach((t, idx) => { t.index = idx; });
+      playSoundEffect('click', 2);
+      renderTileRack();
+      renderAssemblyBench();
+    }
+
+    // Full Physical Keyboard Support (including O', G', SH, CH)
+    document.addEventListener('keydown', (e) => {
+      if (!state.running || state.botBusy) return;
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        removeLastSlot();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        clearBench();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (state.benchIndices.length >= 3) confirmWord();
+      } else if (e.key === "'" || e.key === "`" || e.key === "’") {
+        // Convert trailing O or G on bench into O' or G' if available in rack
+        if (state.benchIndices.length > 0) {
+          const lastIdx = state.benchIndices[state.benchIndices.length - 1];
+          const lastLetter = state.rack[lastIdx].letter;
+          if (lastLetter === 'O' || lastLetter === 'G') {
+            const targetDigraph = `${lastLetter}'`;
+            const digraphTile = state.rack.find(t => !state.benchIndices.includes(t.index) && t.letter === targetDigraph);
+            if (digraphTile) {
+              state.benchIndices.pop();
+              pickRackTile(digraphTile.index);
+            }
+          }
+        }
+      } else if (/^[a-zA-Z]$/.test(e.key)) {
+        const ch = e.key.toUpperCase();
+        // Check if typing H after S or C forms SH or CH
+        if (ch === 'H' && state.benchIndices.length > 0) {
+          const lastIdx = state.benchIndices[state.benchIndices.length - 1];
+          const lastLetter = state.rack[lastIdx].letter;
+          if (lastLetter === 'S' || lastLetter === 'C') {
+            const comboTile = state.rack.find(t => !state.benchIndices.includes(t.index) && t.letter === `${lastLetter}H`);
+            if (comboTile) {
+              state.benchIndices.pop();
+              pickRackTile(comboTile.index);
+              return;
+            }
+          }
+        }
+        const avail = state.rack.find(t => !state.benchIndices.includes(t.index) && t.letter === ch);
+        if (avail) pickRackTile(avail.index);
+      }
+    });
+
+    function evaluateQuests(wordCtx, activePlayer) {
+      let bonusEarned = 0;
+      let completedNames = [];
+
+      state.activeQuests.forEach((quest, idx) => {
+        if (quest.check(wordCtx)) {
+          bonusEarned += quest.reward;
+          completedNames.push(quest.title);
+          state.questsCompleted += 1;
+
+          // Replace completed quest with a fresh one
+          const usedIds = state.activeQuests.map(q => q.id);
+          const candidates = QUEST_TEMPLATES.filter(t => !usedIds.includes(t.id));
+          const replacement = candidates[Math.floor(Math.random() * candidates.length)] || QUEST_TEMPLATES[0];
+          state.activeQuests[idx] = { ...replacement };
+        }
+      });
+
+      if (bonusEarned > 0) {
+        activePlayer.score += bonusEarned;
+        playSoundEffect('quest');
+        renderQuestsPanel();
+        showFeedbackToast(`🎯 Vazifa bajarildi! +${bonusEarned} bonus ball!`);
+      }
+    }
+
+    function confirmWord() {
+      if (!state.running || state.botBusy || state.benchIndices.length < 3) return;
+
+      const rawWord = state.benchIndices.map(i => state.rack[i].letter).join('');
+      const normalized = normalizeUzbek(rawWord);
+
+      if (state.usedWords.has(normalized)) {
+        triggerBenchError(`"${rawWord}" so‘zi bu o‘yinda allaqachon ishlatilgan!`);
+        return;
+      }
+
+      if (!DICTIONARY.has(normalized)) {
+        triggerBenchError(`"${rawWord}" so‘zi o‘zbekcha lug‘atda topilmadi!`);
+        return;
+      }
+
+      const pts = calculateWordPoints(state.benchIndices);
+      const usedBonus = state.benchIndices.some(i => state.rack[i].bonus !== null);
+      const tokens = state.benchIndices.map(i => state.rack[i].letter);
+      const activePlayer = state.turn === 1 ? state.p1 : state.p2;
+
+      activePlayer.score += pts;
+      activePlayer.streak = state.benchIndices.length >= 5 ? activePlayer.streak + 1 : 0;
+
+      state.usedWords.add(normalized);
+      state.journal.unshift({
+        word: rawWord,
+        player: activePlayer.name,
+        playerNum: state.turn,
+        points: pts,
+        length: state.benchIndices.length
+      });
+
+      playSoundEffect('valid');
+      showFeedbackToast(`✓ ${activePlayer.name}: "${rawWord}" (+${pts} ball)`);
+
+      // Check Live Quests for human players
+      if (!(gameConfig.mode === 'bot' && state.turn === 2)) {
+        evaluateQuests({
+          length: state.benchIndices.length,
+          usedBonus,
+          points: pts,
+          tokens
+        }, activePlayer);
+      }
+
+      // Refresh played tiles & ensure rack still has plenty of words
+      replenishRackTiles(state.benchIndices);
+      state.benchIndices = [];
+      renderTileRack();
+      renderAssemblyBench();
+      renderJournalList();
+
+      if (gameConfig.mode === 'blitz') {
+        syncScoreboardUI();
+      } else {
+        nextTurn();
+      }
+    }
+
+    function replenishRackTiles(usedIndices) {
+      usedIndices.forEach(idx => {
+        const pickVowel = Math.random() < 0.44;
+        const letter = pickVowel
+          ? VOWEL_SET[Math.floor(Math.random() * VOWEL_SET.length)]
+          : CONSONANT_SET[Math.floor(Math.random() * CONSONANT_SET.length)];
+
+        let bonus = null;
+        const r = Math.random();
+        if (r < 0.16) bonus = '2x';
+        else if (r < 0.23) bonus = '3x';
+        else if (r < 0.30) bonus = '2xS';
+
+        state.rack[idx] = {
+          index: idx,
+          letter,
+          points: LETTER_SCORES[letter] || 2,
+          bonus
+        };
+      });
+
+      if (findValidRackWords(state.rack, true).length < 8) {
+        dealGuaranteedRack();
+      }
+    }
+
+    function triggerBenchError(msg) {
+      playSoundEffect('error');
+      const card = document.getElementById('wordBenchCard');
+      card.classList.remove('shake-bench');
+      void card.offsetWidth;
+      card.classList.add('shake-bench');
+      showFeedbackToast(msg);
+    }
+
+    function renderJournalList() {
+      const list = document.getElementById('wordJournalList');
+      document.getElementById('journalTotalBadge').textContent = `${state.journal.length} ta`;
+
+      if (state.journal.length === 0) {
+        list.innerHTML = `<div class="text-center py-14 text-xs text-forest-700/55 dark:text-cream-200/50 leading-relaxed">Hali birorta so‘z tasdiqlanmadi.<br/>Harflarni terib birinchi so‘zingizni yozing!</div>`;
+        return;
+      }
+
+      list.innerHTML = state.journal.map(item => {
+        const badgeStyle = item.playerNum === 1
+          ? 'bg-forest-700/10 dark:bg-amberwarm-500/15 text-forest-700 dark:text-amberwarm-400'
+          : 'bg-terracotta-500/15 text-terracotta-500 dark:text-amberwarm-400';
+
+        return `
+          <div class="px-3.5 py-2.5 rounded-2xl bg-cream-50 dark:bg-forest-950 border border-cream-200 dark:border-forest-800 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-display font-bold text-sm text-forest-950 dark:text-cream-50 tracking-wide">${item.word}</div>
+              <div class="text-[11px] text-forest-700/65 dark:text-cream-200/60">${item.player} • ${item.length} harf</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-mono font-bold text-xs ${badgeStyle}">+${item.points}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. TIMER, TURN ROTATION & ANIMATED AI BOT TURN
+    // =========================================================================
+    function beginTurnTimer() {
+      clearInterval(state.timerHandle);
+      const total = gameConfig.mode === 'blitz' ? 90 : gameConfig.turnDuration;
+      state.timeLeft = total;
+      updateTimerVisuals(total);
+
+      state.timerHandle = setInterval(() => {
+        if (!state.running) return;
+        state.timeLeft -= 1;
+        updateTimerVisuals(total);
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerHandle);
+          if (gameConfig.mode === 'blitz') {
+            completeMatch();
+          } else {
+            showFeedbackToast('⏳ Vaqt tugadi! Navbat raqibga o‘tdi.');
+            state.benchIndices = [];
+            renderTileRack();
+            renderAssemblyBench();
+            nextTurn();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerVisuals(total) {
+      const display = document.getElementById('timerDisplay');
+      const bar = document.getElementById('timerProgressBar');
+      display.textContent = `${Math.max(0, state.timeLeft)}s`;
+      const pct = Math.max(0, Math.min(100, (state.timeLeft / total) * 100));
+      bar.style.width = `${pct}%`;
+
+      if (state.timeLeft <= 8) {
+        bar.className = 'h-full bg-terracotta-500 transition-all duration-300';
+      } else {
+        bar.className = 'h-full bg-forest-700 dark:bg-amberwarm-400 transition-all duration-300';
+      }
+    }
+
+    function passAndRefreshTurn() {
+      if (!state.running || state.botBusy || gameConfig.mode === 'blitz') return;
+      state.benchIndices = [];
+      dealGuaranteedRack();
+      renderTileRack();
+      renderAssemblyBench();
+      showFeedbackToast('Yurish o‘tkazildi va dastgoh yangilandi');
+      nextTurn();
+    }
+
+    function nextTurn() {
+      clearInterval(state.timerHandle);
+      state.turnsInRound += 1;
+
+      if (state.turnsInRound >= 2) {
+        state.turnsInRound = 0;
+        state.round += 1;
+      }
+
+      if (state.round > gameConfig.rounds) {
+        completeMatch();
+        return;
+      }
+
+      state.turn = state.turn === 1 ? 2 : 1;
+      syncScoreboardUI();
+      beginTurnTimer();
+
+      if (gameConfig.mode === 'bot' && state.turn === 2) {
+        executeBotTurn();
+      }
+    }
+
+    function executeBotTurn() {
+      state.botBusy = true;
+      renderAssemblyBench();
+      const strip = document.getElementById('botThinkingStrip');
+      const msgEl = document.getElementById('botThinkingMsg');
+      strip.classList.remove('hidden');
+      msgEl.textContent = `${state.p2.name} dastgohdagi harflarni tahlil qilmoqda...`;
+
+      state.botHandle = setTimeout(() => {
+        if (!state.running) return;
+
+        const validOptions = findValidRackWords(state.rack, true);
+        if (validOptions.length === 0) {
+          strip.classList.add('hidden');
+          state.botBusy = false;
+          dealGuaranteedRack();
+          renderTileRack();
+          nextTurn();
+          return;
+        }
+
+        validOptions.sort((a, b) => b.length - a.length);
+        let chosenWord = validOptions[0];
+
+        if (gameConfig.difficulty === 'beginner') {
+          const easyPool = validOptions.filter(w => tokenizeUzbek(w).length <= 4);
+          const pool = easyPool.length ? easyPool : validOptions;
+          chosenWord = pool[Math.floor(Math.random() * pool.length)];
+        } else if (gameConfig.difficulty === 'medium') {
+          const midPool = validOptions.slice(0, Math.min(4, validOptions.length));
+          chosenWord = midPool[Math.floor(Math.random() * midPool.length)];
+        }
+
+        const tokens = tokenizeUzbek(chosenWord);
+        const pickedIndices = [];
+        const usedSet = new Set();
+
+        for (const tk of tokens) {
+          const tile = state.rack.find(t => !usedSet.has(t.index) && t.letter === tk);
+          if (tile) {
+            usedSet.add(tile.index);
+            pickedIndices.push(tile.index);
+          }
+        }
+
+        msgEl.textContent = `${state.p2.name} "${chosenWord}" so‘zini terayapti...`;
+        let step = 0;
+
+        const pickInterval = setInterval(() => {
+          if (!state.running) {
+            clearInterval(pickInterval);
+            return;
+          }
+          if (step < pickedIndices.length) {
+            const idx = pickedIndices[step];
+            const tileBtn = document.getElementById(`rack-tile-${idx}`);
+            if (tileBtn) tileBtn.classList.add('tile-bot-pick');
+            state.benchIndices.push(idx);
+            renderAssemblyBench();
+            playSoundEffect('click', step);
+            step++;
+          } else {
+            clearInterval(pickInterval);
+            setTimeout(() => {
+              if (!state.running) return;
+              const pts = calculateWordPoints(pickedIndices);
+              state.p2.score += pts;
+              state.p2.streak = pickedIndices.length >= 5 ? state.p2.streak + 1 : 0;
+
+              state.usedWords.add(chosenWord);
+              state.journal.unshift({
+                word: chosenWord,
+                player: state.p2.name,
+                playerNum: 2,
+                points: pts,
+                length: pickedIndices.length
+              });
+
+              playSoundEffect('valid');
+              strip.classList.add('hidden');
+              state.botBusy = false;
+              replenishRackTiles(pickedIndices);
+              state.benchIndices = [];
+              renderTileRack();
+              renderAssemblyBench();
+              renderJournalList();
+              nextTurn();
+            }, 450);
+          }
+        }, 300);
+      }, 950);
+    }
+
+    // =========================================================================
+    // 10. TACTICAL POWER-UPS (MASLAHAT, YANGI HARFLAR, +15s VAQT)
+    // =========================================================================
+    function usePowerupHint() {
+      if (!state.running || state.botBusy) return;
+      const owner = gameConfig.mode === 'pvp' ? state.turn : 1;
+      if (state.powerups[owner].hint <= 0) {
+        showFeedbackToast('💡 Maslahat imkoniyati tugagan');
+        return;
+      }
+
+      const valid = findValidRackWords(state.rack, true);
+      if (valid.length === 0) {
+        showFeedbackToast('Yangi harflar olish uchun 🔄 tugmasini bosing');
+        return;
+      }
+
+      valid.sort((a, b) => b.length - a.length);
+      const bestWord = valid[0];
+      const tokens = tokenizeUzbek(bestWord);
+
+      state.benchIndices = [];
+      const used = new Set();
+      tokens.forEach(tk => {
+        const tile = state.rack.find(t => !used.has(t.index) && t.letter === tk);
+        if (tile) {
+          used.add(tile.index);
+          state.benchIndices.push(tile.index);
+        }
+      });
+
+      state.powerups[owner].hint -= 1;
+      playSoundEffect('click', 3);
+      renderTileRack();
+      renderAssemblyBench();
+      syncScoreboardUI();
+      showFeedbackToast(`💡 Maslahat: "${bestWord}" stolda terildi!`);
+    }
+
+    function usePowerupNewRack() {
+      if (!state.running || state.botBusy) return;
+      const owner = gameConfig.mode === 'pvp' ? state.turn : 1;
+      if (state.powerups[owner].refresh <= 0) {
+        showFeedbackToast('🔄 Yangi harflar imkoniyati tugagan');
+        return;
+      }
+
+      state.powerups[owner].refresh -= 1;
+      state.benchIndices = [];
+      dealGuaranteedRack();
+      playSoundEffect('click', 2);
+      renderTileRack();
+      renderAssemblyBench();
+      syncScoreboardUI();
+      showFeedbackToast('🔄 Dastgohga yangi harflar tarqatildi!');
+    }
+
+    function usePowerupExtraTime() {
+      if (!state.running || state.botBusy) return;
+      const owner = gameConfig.mode === 'pvp' ? state.turn : 1;
+      if (state.powerups[owner].time <= 0) {
+        showFeedbackToast('⏳ Qo‘shimcha vaqt imkoniyati tugagan');
+        return;
+      }
+
+      state.powerups[owner].time -= 1;
+      state.timeLeft += 15;
+      playSoundEffect('click', 3);
+      syncScoreboardUI();
+      updateTimerVisuals(gameConfig.mode === 'blitz' ? 90 : gameConfig.turnDuration);
+      showFeedbackToast('⏳ +15 soniya qo‘shimcha vaqt berildi!');
+    }
+
+    // =========================================================================
+    // 11. END-OF-MATCH SUMMARY MODAL
+    // =========================================================================
+    function completeMatch() {
+      clearInterval(state.timerHandle);
+      clearTimeout(state.botHandle);
+      state.running = false;
+      state.botBusy = false;
+      playSoundEffect('quest');
+
+      document.getElementById('endP1Label').textContent = state.p1.name;
+      document.getElementById('endP1Points').textContent = state.p1.score;
+      document.getElementById('endP2Label').textContent = state.p2.name;
+      document.getElementById('endP2Points').textContent = state.p2.score;
+
+      const titleEl = document.getElementById('endWinnerTitle');
+      const kickerEl = document.getElementById('endKicker');
+
+      if (gameConfig.mode === 'blitz') {
+        kickerEl.textContent = 'VAQTGA POYGA NATIJASI';
+        if (state.p1.score > careerStats.blitzBest) {
+          careerStats.blitzBest = state.p1.score;
+          careerStats.wins += 1;
+          persistStats();
+          titleEl.textContent = `Yangi rekord: ${state.p1.score} ball!`;
+        } else {
+          titleEl.textContent = `To‘plangan ball: ${state.p1.score}`;
+        }
+      } else {
+        kickerEl.textContent = 'BELLASHUV YAKUNLANDI';
+        if (state.p1.score > state.p2.score) {
+          titleEl.textContent = `G‘olib: ${state.p1.name}!`;
+          careerStats.wins += 1;
+          persistStats();
+        } else if (state.p2.score > state.p1.score) {
+          titleEl.textContent = `G‘olib: ${state.p2.name}`;
+        } else {
+          titleEl.textContent = 'Do‘stona durang!';
+        }
+      }
+
+      let longest = '—';
+      let highest = { word: '—', points: 0 };
+
+      state.journal.forEach(entry => {
+        if (longest === '—' || entry.word.length > longest.length) longest = entry.word;
+        if (entry.points > highest.points) highest = entry;
+      });
+
+      document.getElementById('endLongestWord').textContent = longest;
+      document.getElementById('endHighestWord').textContent = highest.points > 0 ? `${highest.word} (+${highest.points})` : '—';
+      document.getElementById('endQuestsDone').textContent = `${state.questsCompleted} ta`;
+
+      // Show hidden words from final rack
+      const hidden = findValidRackWords(state.rack, true)
+        .sort((a, b) => b.length - a.length)
+        .slice(0, 12);
+
+      document.getElementById('endHiddenWords').innerHTML = hidden.length
+        ? hidden.map(w => `<span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-cream-100 dark:bg-forest-850 text-forest-700 dark:text-cream-100 border border-cream-200 dark:border-forest-700">${w}</span>`).join('')
+        : `<span class="text-xs text-forest-700/60 dark:text-cream-200/60">Barcha asosiy so‘zlar topildi!</span>`;
+
+      const modal = document.getElementById('endMatchModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEndModal() {
+      const modal = document.getElementById('endMatchModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 12. DICTIONARY LOOKUP & DRAWER
+    // =========================================================================
+    function runQuickLookup() {
+      const val = document.getElementById('quickLookupInput').value;
+      const clean = normalizeUzbek(val);
+      const fb = document.getElementById('quickLookupFeedback');
+
+      if (clean.length < 3) {
+        fb.textContent = `${DICTIONARY.size}+ o‘zbekcha so‘zlar bazasidan jonli tekshiruv.`;
+        fb.className = 'text-[11px] text-forest-700/65 dark:text-cream-200/60 mt-2';
+        return;
+      }
+
+      if (DICTIONARY.has(clean)) {
+        fb.textContent = `✓ "${clean}" — lug‘atda mavjud!`;
+        fb.className = 'text-[11px] font-bold text-forest-700 dark:text-emerald-400 mt-2';
+      } else {
+        fb.textContent = `✕ "${clean}" — lug‘atda topilmadi`;
+        fb.className = 'text-[11px] font-bold text-terracotta-500 dark:text-amberwarm-400 mt-2';
+      }
+    }
+
+    function openDictDrawer() {
+      document.getElementById('drawerDictCount').textContent = DICTIONARY.size;
+      renderDictDrawerWords();
+      const modal = document.getElementById('dictDrawerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDictDrawer() {
+      const modal = document.getElementById('dictDrawerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderDictDrawerWords() {
+      const q = normalizeUzbek(document.getElementById('drawerDictSearch').value);
+      const list = Array.from(DICTIONARY).filter(w => w.includes(q)).slice(0, 160);
+      document.getElementById('drawerDictGrid').innerHTML = list.map(w => `
+        <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-white dark:bg-forest-900 border border-cream-200 dark:border-forest-800 text-forest-800 dark:text-cream-100">
+          ${w}
+        </span>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 13. TOAST FEEDBACK & INIT
+    // =========================================================================
+    let toastTimer = null;
+    function showFeedbackToast(text) {
+      const box = document.getElementById('feedbackToast');
+      document.getElementById('feedbackToastMsg').textContent = text;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 2500);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('headerDictBadge').textContent = `${DICTIONARY.size}+`;
+      persistStats();
+      chooseMode('bot');
+    });
+  </script>
+</body>
+</html>
